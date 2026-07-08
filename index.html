@@ -36,164 +36,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap"
     rel="stylesheet"
   />
-  <style>
-    body {
-      font-family: "Inter", sans-serif;
-      background-color: #0e0e18;
-      color: #d1d5db;
-      overflow-x: hidden;
-      margin: 0;
-      padding: 0;
-      position: relative;
-      min-height: 100vh;
-    }
-    /* AI Tech Background with moving network nodes and lines */
-    #ai-background {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: -1;
-      background: radial-gradient(circle at center, #161620, #0a0a12);
-      overflow: hidden;
-    }
-    .node {
-      fill: #4f46e5;
-      filter: drop-shadow(0 0 5px #7c3aed88);
-      opacity: 0.7;
-      animation: pulseNode 3s infinite ease-in-out;
-    }
-    .line {
-      stroke: #7c3aedbb;
-      stroke-width: 1.5;
-      opacity: 0.5;
-      animation: pulseLine 3s infinite ease-in-out;
-    }
-    @keyframes pulseNode {
-      0%, 100% {
-        r: 3;
-        opacity: 0.7;
-      }
-      50% {
-        r: 5;
-        opacity: 1;
-      }
-    }
-    @keyframes pulseLine {
-      0%, 100% {
-        stroke-opacity: 0.5;
-      }
-      50% {
-        stroke-opacity: 1;
-      }
-    }
-    .glass-effect {
-      background: rgba(17, 24, 39, 0.7);
-      border: 1px solid rgba(99, 102, 241, 0.25);
-      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.07);
-      backdrop-filter: blur(12px);
-      transition: box-shadow 0.3s, transform 0.3s;
-      color: #cbd5e1;
-    }
-    .glass-effect:hover {
-      box-shadow: 0 20px 40px 0 rgba(99, 102, 241, 0.32);
-      transform: translateY(-6px);
-    }
-    .section-title {
-      border-bottom: 2px solid #4338ca;
-      padding-bottom: 0.5rem;
-      display: inline-block;
-      letter-spacing: 1.5px;
-      font-weight: 900;
-      color: #e0e7ff;
-      text-shadow: 0 2px 12px rgba(99, 102, 241, 0.4);
-      margin-bottom: 2rem;
-    }
-    a.bg-gray-200 {
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% {
-        transform: scale(1);
-      }
-      50% {
-        transform: scale(1.06);
-        box-shadow: 0 0 20px 2px rgba(99, 102, 241, 0.23);
-      }
-    }
-    #scrollIndicator {
-      position: fixed;
-      top: 0; left: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #6366f1, #0ea5e9);
-      width: 0%;
-      z-index: 88;
-      transition: width 0.2s;
-    }
-    #backToTop {
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      background: #111827;
-      border: 2px solid #6366f1;
-      color: #fff;
-      border-radius: 50%;
-      width: 46px;
-      height: 46px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 20px 0 rgba(99, 102, 241, 0.2);
-      cursor: pointer;
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-    #backToTop:hover {
-      background: #6366f1;
-    }
-
-    /* ------------------------ */
-    /* New Animation Styles */
-    /* ------------------------ */
-
-    /* Scroll reveal for sections */
-    .section-animate {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-    }
-    .section-animate.in-view {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Cards animation (projects, timeline, etc.) */
-    .card-animate {
-      opacity: 0;
-      transform: translateY(24px) scale(0.98);
-      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-    }
-    .card-animate.in-view {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    /* Floating/profile animation */
-    .hero-float {
-      animation: floatHero 6s ease-in-out infinite;
-    }
-    @keyframes floatHero {
-      0%, 100% {
-        transform: translateY(0px);
-        box-shadow: 0 20px 40px rgba(79, 70, 229, 0.35);
-      }
-      50% {
-        transform: translateY(-10px);
-        box-shadow: 0 30px 60px rgba(129, 140, 248, 0.45);
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css" />
   <meta name="google-site-verification" content="0knHHgIVK6xRXnE3S7lY9tedFYglw03BSUQMpYksMQc" />
 </head>
 <body>
@@ -257,7 +100,7 @@
         <a href="#contact" class="bg-gray-200 hover:bg-white text-black font-bold py-3 px-8 rounded-full text-lg inline-block">Work With Me</a>
       </div>
       <div class="md:w-1/2 flex justify-center">
-        <img src="Profile.jpeg" alt="Photo of Ahmed Abdelsalam" class="rounded-full border-4 border-indigo-600 shadow-2xl w-64 h-64 md:w-80 md:h-80 object-cover hero-float" />
+        <img src="Profile.png" alt="Photo of Ahmed Abdelsalam" class="rounded-full border-4 border-indigo-600 shadow-2xl w-64 h-64 md:w-80 md:h-80 object-cover hero-float" />
       </div>
     </section>
 
@@ -339,7 +182,7 @@
           class="group block rounded-xl overflow-hidden shadow-lg transform hover:-translate-y-2 transition duration-300 max-w-[270px] mx-auto card-animate">
 
           <div class="w-full aspect-square">
-            <img src="paint.svg" class="w-full h-full object-cover" />
+            <img src="/Images/paint.svg" class="w-full h-full object-cover" />
           </div>
 
           <div class="bg-gray-900 p-4 text-center">
@@ -352,7 +195,7 @@
           class="group block rounded-xl overflow-hidden shadow-lg transform hover:-translate-y-2 transition duration-300 max-w-[270px] mx-auto card-animate">
 
           <div class="w-full aspect-square">
-            <img src="Banking.svg" class="w-full h-full object-cover" />
+            <img src="/Images/Banking.svg" class="w-full h-full object-cover" />
           </div>
 
           <div class="bg-gray-900 p-4 text-center">
@@ -365,7 +208,7 @@
           class="group block rounded-xl overflow-hidden shadow-lg transform hover:-translate-y-2 transition duration-300 max-w-[270px] mx-auto card-animate">
 
           <div class="w-full aspect-square">
-            <img src="Dental.svg" class="w-full h-full object-cover" />
+            <img src="/Images/Dental.svg" class="w-full h-full object-cover" />
           </div>
 
           <div class="bg-gray-900 p-4 text-center">
@@ -378,7 +221,7 @@
           class="group block rounded-xl overflow-hidden shadow-lg transform hover:-translate-y-2 transition duration-300 max-w-[270px] mx-auto card-animate">
 
           <div class="w-full aspect-square">
-            <img src="Hospital.svg" class="w-full h-full object-cover" />
+            <img src="/Images/Hospital.svg" class="w-full h-full object-cover" />
           </div>
 
           <div class="bg-gray-900 p-4 text-center">
@@ -391,7 +234,7 @@
           class="group block rounded-xl overflow-hidden shadow-lg transform hover:-translate-y-2 transition duration-300 max-w-[270px] mx-auto card-animate">
 
           <div class="w-full aspect-square">
-            <img src="coffee.svg" class="w-full h-full object-cover" />
+            <img src="/Images/coffee.svg" class="w-full h-full object-cover" />
           </div>
 
           <div class="bg-gray-900 p-4 text-center">
@@ -404,7 +247,7 @@
           class="group block rounded-xl overflow-hidden shadow-lg transform hover:-translate-y-2 transition duration-300 max-w-[270px] mx-auto card-animate">
 
           <div class="w-full aspect-square">
-            <img src="ML.svg" class="w-full h-full object-cover" />
+            <img src="/Images/ML.svg" class="w-full h-full object-cover" />
           </div>
 
           <div class="bg-gray-900 p-4 text-center">
@@ -417,7 +260,7 @@
           class="group block rounded-xl overflow-hidden shadow-lg transform hover:-translate-y-2 transition duration-300 max-w-[270px] mx-auto card-animate">
 
           <div class="w-full aspect-square">
-            <img src="Alzheimer-pana.svg" class="w-full h-full object-cover" />
+            <img src="/Images/Alzheimer-pana.svg" class="w-full h-full object-cover" />
           </div>
 
           <div class="bg-gray-900 p-4 text-center">
@@ -534,81 +377,6 @@
 
   <div id="backToTop"><i class="fas fa-arrow-up"></i></div>
 
-  <script>
-    const mobileMenuButton = document.getElementById("mobile-menu-button");
-    const mobileMenu = document.getElementById("mobile-menu");
-    const backToTop = document.getElementById("backToTop");
-    const scrollIndicator = document.getElementById("scrollIndicator");
-    const heroName = document.getElementById("heroName");
-    const headerName = document.getElementById("headerName");
-
-    mobileMenuButton.addEventListener("click", () => {
-      mobileMenu.classList.toggle("hidden");
-    });
-
-    window.addEventListener("resize", () => {
-      if (window.innerWidth >= 768) mobileMenu.classList.add("hidden");
-    });
-
-    document.body.addEventListener("click", (e) => {
-      if (!mobileMenu.contains(e.target) && e.target !== mobileMenuButton) {
-        mobileMenu.classList.add("hidden");
-      }
-    });
-
-    window.addEventListener("scroll", () => {
-      let rect = heroName.getBoundingClientRect();
-      
-      let isVisible = rect.top >= 0 && rect.bottom <= (window.innerHeight || document.documentElement.clientHeight);
-
-      if (isVisible) {
-        headerName.classList.add("hidden");
-      } else {
-        headerName.classList.remove("hidden");
-      }
-
-      let scrolled =
-        (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) *
-        100;
-      scrollIndicator.style.width = scrolled + "%";
-
-      backToTop.style.opacity = window.scrollY > 350 ? 1 : 0;
-    });
-
-    backToTop.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    // -----------------------------
-    //  Scroll Reveal Animations
-    // -----------------------------
-    const sectionEls = document.querySelectorAll(".section-animate");
-    const cardEls = document.querySelectorAll(".card-animate");
-
-    const observerOptions = {
-      threshold: 0.2
-    };
-
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in-view");
-          
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, observerOptions);
-
-    sectionEls.forEach((sec) => revealObserver.observe(sec));
-
-    cardEls.forEach((card, index) => {
-      
-      card.style.transitionDelay = (index * 0.07) + "s";
-      revealObserver.observe(card);
-    });
-   </script>
+  <script src="script.js"></script>
 </body>
 </html>
-
-
-
