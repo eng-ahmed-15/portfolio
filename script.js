@@ -5,19 +5,6 @@ const scrollIndicator = document.getElementById("scrollIndicator");
 const heroName = document.getElementById("heroName");
 const headerName = document.getElementById("headerName");
 
-/* -----------------------------
-   Mobile hamburger menu (fixed)
-   -----------------------------
-   Original bug: clicking the hamburger icon (<i> inside the button)
-   made the click bubble up to the document.body listener right after
-   the menu was toggled open, and since e.target was the <i> element
-   (not the button itself), the "outside click" check treated it as
-   an outside click and immediately hid the menu again.
-   Fix: stop the toggle click from bubbling, and use closest()/contains()
-   checks so clicks on the icon are correctly recognized as clicks on
-   the button. Also close the menu after a nav link is tapped, which is
-   standard expected behavior for a mobile nav.
-*/
 mobileMenuButton.addEventListener("click", (e) => {
   e.stopPropagation();
   mobileMenu.classList.toggle("hidden");
