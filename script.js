@@ -1,78 +1,76 @@
-const mobileMenuButton = document.getElementById("mobile-menu-button");
-const mobileMenu = document.getElementById("mobile-menu");
-const backToTop = document.getElementById("backToTop");
-const scrollIndicator = document.getElementById("scrollIndicator");
-const heroName = document.getElementById("heroName");
-const headerName = document.getElementById("headerName");
+(() => {
+  const body = document.body;
+  const menuToggle = document.getElementById("menuToggle");
+  const primaryNav = document.getElementById("primaryNav");
+  const scrollProgress = document.getElementById("scrollProgress");
+  const backToTop = document.getElementById("backToTop");
+  const currentYear = document.getElementById("currentYear");
 
-mobileMenuButton.addEventListener("click", (e) => {
-  e.stopPropagation();
-  mobileMenu.classList.toggle("hidden");
-});
+  body.classList.add("js-enabled");
+  if (currentYear) currentYear.textContent = new Date().getFullYear();
 
-window.addEventListener("resize", () => {
-  if (window.innerWidth >= 768) mobileMenu.classList.add("hidden");
-});
+  const closeMenu = () => {
+    primaryNav.classList.remove("is-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation menu");
+  };
 
-document.body.addEventListener("click", (e) => {
-  if (!mobileMenu.contains(e.target) && !mobileMenuButton.contains(e.target)) {
-    mobileMenu.classList.add("hidden");
-  }
-});
-
-mobileMenu.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    mobileMenu.classList.add("hidden");
+  menuToggle.addEventListener("click", () => {
+    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", String(!isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
+    primaryNav.classList.toggle("is-open", !isOpen);
   });
-});
 
-window.addEventListener("scroll", () => {
-  let rect = heroName.getBoundingClientRect();
+  primaryNav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
 
-  let isVisible = rect.top >= 0 && rect.bottom <= (window.innerHeight || document.documentElement.clientHeight);
+  document.addEventListener("click", (event) => {
+    if (!primaryNav.contains(event.target) && !menuToggle.contains(event.target)) closeMenu();
+  });
 
-  if (isVisible) {
-    headerName.classList.add("hidden");
-  } else {
-    headerName.classList.remove("hidden");
-  }
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMenu();
+  });
 
-  let scrolled =
-    (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) *
-    100;
-  scrollIndicator.style.width = scrolled + "%";
+  let ticking = false;
+  const updateScrollUI = () => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+    scrollProgress.style.width = `${Math.min(100, progress)}%`;
+    backToTop.classList.toggle("is-visible", window.scrollY > 500);
+    ticking = false;
+  };
 
-  backToTop.style.opacity = window.scrollY > 350 ? 1 : 0;
-});
-
-backToTop.addEventListener("click", () => {
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
-
-// -----------------------------
-//  Scroll Reveal Animations
-// -----------------------------
-const sectionEls = document.querySelectorAll(".section-animate");
-const cardEls = document.querySelectorAll(".card-animate");
-
-const observerOptions = {
-  threshold: 0.2
-};
-
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("in-view");
-
-      revealObserver.unobserve(entry.target);
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      window.requestAnimationFrame(updateScrollUI);
+      ticking = true;
     }
+  }, { passive: true });
+
+  backToTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
-}, observerOptions);
 
-sectionEls.forEach((sec) => revealObserver.observe(sec));
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
 
-cardEls.forEach((card, index) => {
+    document.querySelectorAll(".reveal").forEach((element, index) => {
+      element.style.transitionDelay = `${Math.min(index % 4, 3) * 70}ms`;
+      revealObserver.observe(element);
+    });
+  } else {
+    document.querySelectorAll(".reveal").forEach((element) => element.classList.add("is-visible"));
+  }
 
-  card.style.transitionDelay = (index * 0.07) + "s";
-  revealObserver.observe(card);
-});
+  updateScrollUI();
+})();
